@@ -1,0 +1,343 @@
+# Comprehensive Codebase Audit & Remediation Plan Generator
+
+## Objective
+Perform a thorough, multi-layered audit of an entire codebase to identify architectural flaws, technical debt, configuration issues, dependency problems, and stability concerns. Generate an actionable, prioritized remediation plan with clear step-by-step instructions.
+
+---
+
+## Audit Scope & Categories
+
+### 1. **Architecture & Design Patterns**
+- Analyze overall project structure and folder organization
+- Evaluate separation of concerns (business logic, UI, data layers)
+- Identify architectural anti-patterns (circular dependencies, tight coupling)
+- Review design pattern usage (singleton misuse, improper state management)
+- Assess scalability and maintainability of current architecture
+- Check for monolithic structures that should be modularized
+
+### 2. **Technology Stack Analysis**
+- Document all technologies, frameworks, and libraries in use
+- Verify stack compatibility and alignment with project requirements
+- Identify outdated or end-of-life (EOL) technologies
+- Evaluate if tech stack choices are optimal for the use case
+- Check for redundant libraries serving similar purposes
+- Assess framework version compatibility across the stack
+
+### 3. **Framework-Specific Issues**
+- Review framework best practices compliance (React, Vue, Angular, etc.)
+- Identify improper framework API usage
+- Check for deprecated framework features still in use
+- Evaluate routing, state management, and component structure
+- Assess performance optimization opportunities (lazy loading, code splitting)
+- Review framework-specific security patterns
+
+### 4. **Styling & CSS Architecture**
+- Audit CSS/styling approach (CSS Modules, Styled Components, Tailwind, etc.)
+- Identify style conflicts, specificity wars, and !important overuse
+- Check for unused styles and CSS bloat
+- Evaluate responsive design implementation
+- Review theming and design system consistency
+- Identify accessibility issues in styling (contrast, font sizes)
+
+### 5. **Dependency Management**
+- Run `npm audit` or `yarn audit` for security vulnerabilities
+- Check for deprecated packages and available updates
+- Identify version conflicts and peer dependency issues
+- Review `package.json` and lock file consistency
+- Find unused dependencies bloating the project
+- Check for multiple versions of the same package
+- Evaluate bundle size impact of dependencies
+
+### 6. **Configuration & Environment**
+- Review all configuration files (.env, config files, build configs)
+- Check for hardcoded secrets or sensitive data
+- Verify environment-specific configurations (dev, staging, prod)
+- Audit build tool configurations (Webpack, Vite, Rollup, etc.)
+- Review TypeScript/JSConfig settings and strictness levels
+- Check linting and formatting configurations (.eslintrc, .prettierrc)
+- Verify CI/CD pipeline configurations
+
+### 7. **Code Quality & Standards**
+- Run static analysis tools (ESLint, TypeScript compiler)
+- Identify code smells and duplications
+- Check for inconsistent coding styles
+- Review error handling patterns
+- Evaluate test coverage and quality
+- Identify missing type definitions (for TypeScript projects)
+- Check for console.logs and debug code in production paths
+
+### 8. **Performance & Optimization**
+- Identify performance bottlenecks (large bundles, unoptimized images)
+- Review lazy loading and code splitting implementation
+- Check for memory leaks and inefficient algorithms
+- Audit network requests and API call patterns
+- Evaluate caching strategies
+- Review database query efficiency (if applicable)
+
+### 9. **Security Assessment**
+- Check for known vulnerabilities in dependencies
+- Review authentication and authorization implementation
+- Identify XSS, CSRF, and injection vulnerabilities
+- Check for exposed API keys or secrets
+- Review CORS and security headers configuration
+- Audit data validation and sanitization
+
+### 10. **Build & Deployment**
+- Review build process efficiency
+- Check for build warnings and errors
+- Verify production build optimization
+- Audit asset optimization (minification, compression)
+- Review deployment scripts and automation
+- Check for proper error logging and monitoring setup
+
+---
+
+## Execution Workflow
+
+### **Phase 1: Initial Assessment (Discovery)**
+
+**Step 1:** Clone and Setup
+```bash
+# Document these commands in your audit report
+1. Clone the repository
+2. Note Node.js and npm/yarn versions required
+3. Install dependencies and document any installation errors
+4. Record installation time and any warnings
+```
+
+**Step 2:** Generate Dependency Reports
+```bash
+# Run these commands and save outputs
+1. npm list --depth=0 (or yarn list)
+2. npm outdated
+3. npm audit
+4. npx depcheck (finds unused dependencies)
+5. npx npm-check (interactive updater)
+```
+
+**Step 3:** Static Analysis
+```bash
+# Run automated tools
+1. ESLint: npx eslint . --ext .js,.jsx,.ts,.tsx
+2. TypeScript: npx tsc --noEmit (if applicable)
+3. Bundle analysis: npm run build -- --analyze
+4. Code complexity: npx plato -r -d report src/
+```
+
+**Step 4:** Manual Code Review
+- Review 10-15 representative files from each major module
+- Document patterns, anti-patterns, and inconsistencies
+- Take notes on architecture decisions
+
+---
+
+### **Phase 2: Categorization & Prioritization**
+
+**Step 5:** Create Issues Matrix
+
+Build a table categorizing all findings:
+
+| Issue ID | Category | Severity | Impact | Effort | Priority |
+|----------|----------|----------|--------|--------|----------|
+| A001 | Dependencies | Critical | High | Low | P0 |
+| A002 | Architecture | Medium | High | High | P1 |
+
+**Severity Levels:**
+- **Critical:** Security vulnerabilities, breaking errors
+- **High:** Performance issues, major bugs
+- **Medium:** Code quality, maintainability concerns
+- **Low:** Cosmetic, minor improvements
+
+**Priority Levels:**
+- **P0:** Immediate action required (security, critical bugs)
+- **P1:** High priority (stability, major improvements)
+- **P2:** Medium priority (enhancements, refactoring)
+- **P3:** Low priority (nice-to-haves, optimizations)
+
+---
+
+### **Phase 3: Remediation Planning**
+
+**Step 6:** Group Related Issues
+- Group issues that can be addressed together
+- Identify dependencies between fixes (e.g., update framework before components)
+- Create logical work packages
+
+**Step 7:** Create Detailed Action Items
+
+For each issue, document:
+
+```markdown
+## Task: [Issue ID] - [Brief Description]
+
+**Problem:**
+[Detailed explanation of the issue]
+
+**Impact:**
+[What happens if this isn't fixed]
+
+**Current State:**
+[Code snippets or configuration showing the problem]
+
+**Proposed Solution:**
+[Specific fix with code examples or configuration changes]
+
+**Steps to Fix:**
+1. [Specific actionable step]
+2. [Specific actionable step]
+3. [Testing/verification step]
+
+**Testing Checklist:**
+- [ ] Unit tests pass
+- [ ] Integration tests pass
+- [ ] Manual testing completed
+- [ ] No new warnings introduced
+
+**Rollback Plan:**
+[How to undo if something goes wrong]
+
+**Estimated Time:** [hours/days]
+
+**Dependencies:** [Other tasks that must be completed first]
+```
+
+---
+
+### **Phase 4: Create Master Plan Document**
+
+**Step 8:** Structure the Final Report
+
+```markdown
+# Codebase Audit Report - [Project Name]
+**Date:** [Audit Date]
+**Auditor:** [Name/Team]
+**Codebase Version:** [Git commit hash]
+
+## Executive Summary
+- Total issues found: [number]
+- Critical issues: [number]
+- High priority issues: [number]
+- Estimated remediation time: [hours/days]
+- Recommended timeline: [weeks/months]
+
+## Key Findings
+1. [Most critical issue]
+2. [Second most critical issue]
+3. [Third most critical issue]
+
+## Detailed Findings by Category
+[For each category, list all issues with IDs]
+
+## Remediation Roadmap
+
+### Sprint 1 (Week 1-2): Critical & Security
+- [ ] Task A001: Fix critical vulnerability in package X
+- [ ] Task A002: Update deprecated authentication method
+- [ ] Task A003: Remove hardcoded API keys
+
+### Sprint 2 (Week 3-4): Stability & Dependencies
+- [ ] Task B001: Update React from v16 to v18
+- [ ] Task B002: Resolve peer dependency conflicts
+- [ ] Task B003: Remove unused dependencies
+
+### Sprint 3 (Week 5-6): Architecture & Performance
+- [ ] Task C001: Refactor circular dependencies in modules
+- [ ] Task C002: Implement code splitting
+- [ ] Task C003: Optimize bundle size
+
+### Sprint 4 (Week 7-8): Code Quality & Standards
+- [ ] Task D001: Enforce ESLint rules
+- [ ] Task D002: Add missing TypeScript types
+- [ ] Task D003: Standardize error handling
+
+## Risk Assessment
+- **High Risk Changes:** [List changes that could break functionality]
+- **Recommended Backup Points:** [When to create snapshots/branches]
+- **Testing Requirements:** [Additional testing needed]
+
+## Maintenance Recommendations
+- Establish dependency update schedule (monthly/quarterly)
+- Implement automated security scanning
+- Add pre-commit hooks for code quality
+- Schedule periodic architecture reviews
+
+## Appendices
+- Appendix A: Full dependency audit output
+- Appendix B: Code complexity metrics
+- Appendix C: Security scan results
+- Appendix D: Bundle analysis report
+```
+
+---
+
+## Best Practices & Guidelines
+
+### During the Audit:
+1. **Document Everything:** Take screenshots, save command outputs, record observations
+2. **Be Objective:** Focus on facts, not opinions on tech choices
+3. **Consider Context:** Understand why decisions were made before criticizing
+4. **Test Assumptions:** Verify issues are real, not theoretical
+5. **Think Incrementally:** Break large problems into smaller, manageable pieces
+
+### When Creating the Plan:
+1. **Start with Quick Wins:** Include easy, high-impact fixes early for momentum
+2. **Bundle Related Changes:** Group dependency updates, related refactors
+3. **Avoid Breaking Changes:** Plan for backward compatibility when possible
+4. **Include Testing Time:** Every fix needs testing time
+5. **Build in Buffer:** Add 20-30% time buffer for unknowns
+6. **Create Checkpoints:** Define milestones where progress can be reviewed
+
+### Communication:
+1. **Use Clear Language:** Avoid jargon when explaining to stakeholders
+2. **Quantify Impact:** "Reduces bundle size by 40%" vs "makes it faster"
+3. **Provide Options:** Offer alternatives for major architectural changes
+4. **Set Expectations:** Be realistic about time and effort required
+
+---
+
+## Tools & Resources
+
+**Recommended Tools:**
+- **Dependency Analysis:** npm-check, depcheck, bundlephobia
+- **Security:** Snyk, npm audit, OWASP Dependency-Check
+- **Code Quality:** ESLint, Prettier, SonarQube
+- **Performance:** Lighthouse, webpack-bundle-analyzer
+- **Complexity:** Plato, Code Climate
+- **Type Checking:** TypeScript, Flow
+- **Testing:** Jest, Cypress, Playwright
+
+**Useful Commands:**
+```bash
+# Quick health check
+npm outdated
+npm audit
+npx depcheck
+
+# Bundle analysis
+npm run build -- --stats
+npx webpack-bundle-analyzer stats.json
+
+# Find large files
+find ./src -type f -size +100k -exec ls -lh {} \;
+
+# Check for TODOs and FIXMEs
+grep -r "TODO\|FIXME" --include="*.js" --include="*.ts" ./src
+```
+
+---
+
+## Success Criteria
+
+The audit and remediation plan is successful when:
+- ✅ All critical and high-priority security vulnerabilities are addressed
+- ✅ No build warnings or errors remain
+- ✅ All dependencies are up-to-date or have documented reasons for staying on current versions
+- ✅ Code follows consistent style and architectural patterns
+- ✅ Test coverage meets project standards
+- ✅ Build times and bundle sizes are optimized
+- ✅ Team has clear roadmap with achievable milestones
+- ✅ Documentation is updated to reflect changes
+
+---
+
+This prompt provides a comprehensive framework for conducting a thorough codebase audit and generating an actionable remediation plan. Adjust the depth and scope based on project size and available time.

@@ -1,0 +1,95 @@
+# Comprehensive Codebase Audit & Remediation Plan Generator
+
+## Objective
+Perform a thorough, multi-layered audit of an entire codebase to identify architectural flaws, technical debt, configuration issues, dependency problems, and stability concerns. Generate an actionable, prioritized remediation plan with clear step-by-step instructions.
+
+---
+
+## Audit Scope & Categories
+
+### 1. **Architecture & Design Patterns**
+- Analyze overall project structure and folder organization
+- Evaluate separation of concerns (business logic, UI, data layers)
+- Identify architectural anti-patterns (circular dependencies, tight coupling)
+- Review design pattern usage (singleton misuse, improper state management)
+- Assess scalability and maintainability of current architecture
+- Check for monolithic structures that should be modularized
+
+### 2. **Technology Stack Analysis**
+- Document all technologies, frameworks, and libraries in use
+- Verify stack compatibility and alignment with project requirements
+- Identify outdated or end-of-life (EOL) technologies
+- Evaluate if tech stack choices are optimal for the use case
+- Check for redundant libraries serving similar purposes
+- Assess framework version compatibility across the stack
+
+### 3. **Framework-Specific Issues**
+- Review framework best practices compliance (React, Vue, Angular, etc.)
+- Identify improper framework API usage
+- Check for deprecated framework features still in use
+- Evaluate routing, state management, and component structure
+- Assess performance optimization opportunities (lazy loading, code splitting)
+- Review framework-specific security patterns
+
+### 4. **Styling & CSS Architecture**
+- Audit CSS/styling approach (CSS Modules, Styled Components, Tailwind, etc.)
+- Identify style conflicts, specificity wars, and !important overuse
+- Check for unused styles and CSS bloat
+- Evaluate responsive design implementation
+- Review theming and design system consistency
+- Identify accessibility issues in styling (contrast, font sizes)
+
+### 5. **Dependency Management**
+- Run `npm audit` or `yarn audit` for security vulnerabilities
+- Check for deprecated packages and available updates
+- Identify version conflicts and peer dependency issues
+- Review `package.json` and lock file consistency
+- Find unused dependencies bloating the project
+- Check for multiple versions of the same package
+- Evaluate bundle size impact of dependencies
+
+### 6. **Configuration & Environment**
+- Review all configuration files (.env, config files, build configs)
+- Check for hardcoded secrets or sensitive data
+- Verify environment-specific configurations (dev, staging, prod)
+- Audit build tool configurations (Webpack, Vite, Rollup, etc.)
+- Review TypeScript/JSConfig settings and strictness levels
+- Check linting and formatting configurations (.eslintrc, .prettierrc)
+- Verify CI/CD pipeline configurations
+
+### 7. **Code Quality & Standards**
+- Run static analysis tools (ESLint, TypeScript compiler)
+- Identify code smells and duplications
+- Check for inconsistent coding styles
+- Review error handling patterns
+- Evaluate test coverage and quality
+- Identify missing type definitions (for TypeScript projects)
+- Check for console.logs and debug code in production paths
+
+### 8. **Performance & Optimization**
+- Identify performance bottlenecks (large bundles, unoptimized images)
+- Review lazy loading and code splitting implementation
+- Check for memory leaks and inefficient algorithms
+- Audit network requests and API call patterns
+- Evaluate caching strategies
+- Review database query efficiency (if applicable)
+
+### 9. **Security Assessment**
+- Check for known vulnerabilities in dependencies
+- Review authentication and authorization implementation
+- Identify XSS, CSRF, and injection vulnerabilities
+- Check for exposed API keys or secrets
+- Review CORS and security headers configuration
+- Audit data validation and sanitization
+
+### 10. **Build & Deployment**
+- Review build process efficiency
+- Check for build warnings and errors
+- Verify production build optimization
+- Audit asset optimization (minification, compression)
+- Review deployment scripts and automation
+- Check for proper error logging and monitoring setup
+
+---
+
+## Execution Workflow
